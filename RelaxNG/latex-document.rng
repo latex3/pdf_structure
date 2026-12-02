@@ -522,17 +522,21 @@
   </define>
   <!-- LaTeX NS -->
   <define name="document.1" combine="interleave">
-    <interleave>
-      <optional>
-        <ref name="figures"/>
-      </optional>
-      <optional>
-        <ref name="tables"/>
-      </optional>
-      <optional>
-        <ref name="title-block"/>
-      </optional>
-    </interleave>
+    <optional>
+      <ref name="title-block"/>
+    </optional>
+  </define>
+  <define name="document.n" combine="choice">
+    <choice>
+      <ref name="figures"/>
+      <ref name="tables"/>
+    </choice>
+  </define>
+  <define name="Sect.content" combine="choice">
+    <choice>
+      <ref name="figures"/>
+      <ref name="tables"/>
+    </choice>
   </define>
   <define name="title-block">
     <element name="latexSE:title-block">

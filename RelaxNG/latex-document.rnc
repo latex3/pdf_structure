@@ -88,9 +88,10 @@ Span |= heading-fragment|heading-parbox
 
 # LaTeX NS
 
-document.1 &= figures?
-           & tables?
-	   & title-block?
+document.1 &=  title-block?
+
+document.n |= figures | tables
+Sect.content |= figures | tables
 
 title-block = element latexSE:title-block {
   attribute rolemaps-to {"Div"},

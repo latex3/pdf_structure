@@ -1,4 +1,4 @@
-# PDF 2.0 Namespace Schema v1.8
+# PDF 2.0 Namespace Schema v1.8b
 
 namespace NoNS = ""
 namespace pdf1 = "http://iso.org/pdf/ssn"
@@ -88,13 +88,13 @@ pdfuaid_part = element pdfuaid:part {"2"}
 # XMP data
 anyelem = element * {(attribute * {text}* | text | anyelem) *}
 
-XMP = element NoNS:XMP {x_xmpmeta & anyelem*}
+XMP = element NoNS:XMP {anyelem*, x_xmpmeta,  anyelem*}
 
-x_xmpmeta = element x:xmpmeta {attribute * {text}*,(rdf_RDF &  anyelem*)}
+x_xmpmeta = element x:xmpmeta {attribute * {text}*,(anyelem*, rdf_RDF, anyelem*)}
 
-rdf_RDF= element rdf:RDF {attribute * {text}*, (rdf_Description & anyelem*)}
+rdf_RDF= element rdf:RDF {attribute * {text}*, (anyelem*, rdf_Description, anyelem*)}
 
-rdf_Description= element rdf:Description {attribute * {text}*, (pdfuaid_part & anyelem*)}
+rdf_Description= element rdf:Description {attribute * {text}*, (anyelem*, pdfuaid_part, anyelem*)}
 
 # end of XMP
 

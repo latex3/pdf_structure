@@ -1,10 +1,15 @@
-# LaTeX PDF 2.0 Namespace switch schema v1.8
+# LaTeX PDF 2.0 Namespace switch schema v1.8b
 
-ua2 = external "latex-bible.rnc"
-ua1 = external "latex-bible17.rnc"
-ua2play = external "latex-play.rnc"
-ua1play = external "latex-play17.rnc"
+ua2       = external "document-pdf-ua2.rnc"
+ua1       = external "document-pdf-ua1.rnc"
+ua2latex  = external "latex-bible.rnc"
+ua1latex  = external "latex-bible17.rnc"
+ua2bible  = external "latex-bible.rnc"
+ua1bible  = external "latex-bible17.rnc"
+ua2play   = external "latex-play.rnc"
+ua1play   = external "latex-play17.rnc"
 ua2custom = external "latex-custom.rnc"
 ua1custom = external "latex-custom17.rnc"
-talk = external "ltx-talk.rnc"
-start = ua2 | ua1 | ua2play | ua1play | ua2custom | ua1custom | talk
+talk      = external "ltx-talk.rnc"
+
+start = ua2latex | ua1latex | ua2 | ua1 | talk | ua2play | ua1play | ua2custom | ua1custom | ua2bible | ua1bible

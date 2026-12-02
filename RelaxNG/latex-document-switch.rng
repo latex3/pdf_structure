@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <grammar xmlns="http://relaxng.org/ns/structure/1.0">
-  <!-- LaTeX PDF 2.0 Namespace switch schema v1.8 -->
+  <!-- LaTeX PDF 2.0 Namespace switch schema v1.8b -->
   <define name="ua2">
-    <externalRef href="latex-bible.rng"/>
+    <externalRef href="document-pdf-ua2.rng"/>
   </define>
   <define name="ua1">
+    <externalRef href="document-pdf-ua1.rng"/>
+  </define>
+  <define name="ua2latex">
+    <externalRef href="latex-bible.rng"/>
+  </define>
+  <define name="ua1latex">
+    <externalRef href="latex-bible17.rng"/>
+  </define>
+  <define name="ua2bible">
+    <externalRef href="latex-bible.rng"/>
+  </define>
+  <define name="ua1bible">
     <externalRef href="latex-bible17.rng"/>
   </define>
   <define name="ua2play">
@@ -24,13 +36,17 @@
   </define>
   <start>
     <choice>
+      <ref name="ua2latex"/>
+      <ref name="ua1latex"/>
       <ref name="ua2"/>
       <ref name="ua1"/>
+      <ref name="talk"/>
       <ref name="ua2play"/>
       <ref name="ua1play"/>
       <ref name="ua2custom"/>
       <ref name="ua1custom"/>
-      <ref name="talk"/>
+      <ref name="ua2bible"/>
+      <ref name="ua1bible"/>
     </choice>
   </start>
 </grammar>
